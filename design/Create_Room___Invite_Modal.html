@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PopcornSync — Create Room &amp; Invite Modal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c732244395999ef9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#970046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BE185D',
+        'on-primary-container': '#FFD5DD',
+        'secondary': '#006398',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#004B73',
+        'tertiary': '#005824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#C5FFC8',
+        'on-tertiary-container': '#003915',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F5',
+        'on-background': '#1C1C19',
+        'surface': '#FDF9F5',
+        'surface-dim': '#DDD9D6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3EF',
+        'surface-container': '#F1EDE9',
+        'surface-container-high': '#EBE7E4',
+        'surface-container-highest': '#E5E2DE',
+        'on-surface': '#1C1C19',
+        'surface-variant': '#FEDAE0',
+        'on-surface-variant': '#594046',
+        'outline': '#8D7075',
+        'outline-variant': '#E0BEC4',
+        'inverse-surface': '#31302E',
+        'inverse-on-surface': '#F4F0EC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-code': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <!-- Modal Backdrop Scrim -->
+  <div class="min-h-screen w-full bg-on-surface/40 flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+
+    <!-- Centered Modal Container -->
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <header class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">theaters</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Create room &amp; invite friends
+            </h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Set up a watch party room and share the code (up to 7 members)
+            </p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Modal Body: Two-Column Split on Desktop, Stacked on Mobile -->
+      <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+
+        <!-- Left: Create Room Form -->
+        <form id="create-room-form" class="md:col-span-7 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Room name</span>
+            <input id="room-name-input" type="text" value="Sunday Movie Club" placeholder="Sunday Movie Club" required class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Host display name</span>
+            <input id="host-name-input" type="text" value="Alex Rivera" placeholder="Alex Rivera" required class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <!-- Playback Control Setting -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Playback control</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button id="ctrl-host-btn" type="button" aria-pressed="true" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-variant text-on-surface-variant border border-primary font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">crown</span>
+                <span data-design-text-token="label-sm">Host only</span>
+              </button>
+              <button id="ctrl-anyone-btn" type="button" aria-pressed="false" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+                <span data-design-text-token="label-sm">Anyone</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Room Cap Info -->
+          <div class="p-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">groups</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Room capacity</span>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">Max 7</span>
+            </span>
+          </div>
+
+          <div class="pt-gutter-sm flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Create room</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Live Invite Card -->
+        <aside class="md:col-span-5 bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Invite link</span>
+              <!-- COMPONENT: badge-success -->
+              <span id="invite-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Ready</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Room code</span>
+              <div class="flex items-center justify-between gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm">
+                <span id="generated-code" class="font-mono text-mono-code text-on-surface tabular-nums" data-design-text-token="mono-code">SUN-482</span>
+                <button id="copy-code-btn" type="button" class="font-label text-label-sm text-primary hover:underline">
+                  <span id="copy-code-label" data-design-text-token="label-sm">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Shareable URL</span>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">
+                <span id="generated-link">https://popcornsync.app/room/SUN-482</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="copy-link-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">content_copy</span>
+              <span id="copy-link-label" data-design-text-token="label-lg">Copy invite link</span>
+            </button>
+
+            <p id="invite-summary" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Friends join Sunday Movie Club directly with code SUN-482.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("create-room-form");
+      const roomNameInput = document.getElementById("room-name-input");
+      const ctrlHostBtn = document.getElementById("ctrl-host-btn");
+      const ctrlAnyoneBtn = document.getElementById("ctrl-anyone-btn");
+      const generatedCodeEl = document.getElementById("generated-code");
+      const generatedLinkEl = document.getElementById("generated-link");
+      const inviteSummaryEl = document.getElementById("invite-summary");
+      const copyCodeBtn = document.getElementById("copy-code-btn");
+      const copyCodeLabel = document.getElementById("copy-code-label");
+      const copyLinkBtn = document.getElementById("copy-link-btn");
+      const copyLinkLabel = document.getElementById("copy-link-label");
+
+      function setControlMode(mode) {
+        const isHost = mode === "host";
+        ctrlHostBtn.setAttribute("aria-pressed", String(isHost));
+        ctrlAnyoneBtn.setAttribute("aria-pressed", String(!isHost));
+        ctrlHostBtn.className = isHost
+          ? "px-gutter-md py-gutter-sm rounded-sm bg-surface-variant text-on-surface-variant border border-primary font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change"
+          : "px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-surface-container transition-colors duration-state-change ease-state-change";
+        ctrlAnyoneBtn.className = !isHost
+          ? "px-gutter-md py-gutter-sm rounded-sm bg-surface-variant text-on-surface-variant border border-primary font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change"
+          : "px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-surface-container transition-colors duration-state-change ease-state-change";
+      }
+
+      ctrlHostBtn.addEventListener("click", function () { setControlMode("host"); });
+      ctrlAnyoneBtn.addEventListener("click", function () { setControlMode("anyone"); });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = roomNameInput.value.trim() || "Movie Night";
+        const prefix = name.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase().padEnd(3, "P");
+        const code = prefix + "-" + Math.floor(100 + Math.random() * 899);
+        generatedCodeEl.textContent = code;
+        generatedLinkEl.textContent = "https://popcornsync.app/room/" + code;
+        inviteSummaryEl.textContent = "Friends join " + name + " directly with code " + code + ".";
+      });
+
+      function flashLabel(el, originalText) {
+        el.textContent = "Copied!";
+        setTimeout(function () {
+          el.textContent = originalText;
+        }, 1500);
+      }
+
+      copyCodeBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(generatedCodeEl.textContent.trim()).catch(function () {});
+        }
+        flashLabel(copyCodeLabel, "Copy");
+      });
+
+      copyLinkBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(generatedLinkEl.textContent.trim()).catch(function () {});
+        }
+        flashLabel(copyLinkLabel, "Copy invite link");
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PopcornSync — Watch Party Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c732244395999ef9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#970046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BE185D',
+        'on-primary-container': '#FFD5DD',
+        'secondary': '#006398',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#004B73',
+        'tertiary': '#005824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#C5FFC8',
+        'on-tertiary-container': '#003915',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F5',
+        'on-background': '#1C1C19',
+        'surface': '#FDF9F5',
+        'surface-dim': '#DDD9D6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3EF',
+        'surface-container': '#F1EDE9',
+        'surface-container-high': '#EBE7E4',
+        'surface-container-highest': '#E5E2DE',
+        'on-surface': '#1C1C19',
+        'surface-variant': '#FEDAE0',
+        'on-surface-variant': '#594046',
+        'outline': '#8D7075',
+        'outline-variant': '#E0BEC4',
+        'inverse-surface': '#31302E',
+        'inverse-on-surface': '#F4F0EC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-code': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">theaters</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">PopcornSync</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Phase 1 · Rooms &amp; Presence</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Live</span>
+          </span>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="toggle-webrtc-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">videocam</span>
+            <span data-design-text-token="label-lg">Voice &amp; video</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="open-join-modal-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Join with code</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="open-create-modal-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Create room</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg lg:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Column: Lobby & Room Switcher -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+        <!-- Quick Join by Invite Code Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Join a room</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Enter an invite code from your host to take an open seat.
+            </p>
+          </header>
+
+          <form id="quick-join-form" class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Invite code</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">confirmation_number</span>
+                <input id="quick-join-input" type="text" placeholder="POP-918" class="w-full pl-9 pr-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-code text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary uppercase">
+              </div>
+              <span id="quick-join-feedback" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Try POP-918, ANI-402, or FRM-305
+              </span>
+            </label>
+
+            <button type="submit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Enter room</span>
+            </button>
+          </form>
+        </article>
+
+        <!-- Active Rooms Directory -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Active rooms</h2>
+            <span id="rooms-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 open</span>
+          </div>
+
+          <div id="room-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- Right Column: Active Room View & 7-Member Roster -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+        <!-- Active Room Header & Invite Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 id="active-room-name" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                  Weekend Screening
+                </h1>
+                <!-- COMPONENT: badge-numeric -->
+                <span id="active-room-seats-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">
+                  <span data-design-text-token="mono-sm">4 / 7</span>
+                </span>
+              </div>
+              <p id="active-room-meta" class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">
+                Hosted by Maya Chen · Max 7 members per room
+              </p>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button id="simulate-join-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Add guest</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Invite Code & Shareable Link Strip -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invite code</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span id="active-invite-code" class="font-mono text-mono-code text-on-surface bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums" data-design-text-token="mono-code">
+                  POP-918
+                </span>
+                <!-- COMPONENT: button-icon -->
+                <button id="copy-code-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy invite code" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="md:col-span-8 flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Shareable room link</span>
+                <div class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">
+                  <span id="active-invite-link">https://popcornsync.app/room/POP-918</span>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button id="copy-link-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+                <span id="copy-link-label" data-design-text-token="label-lg">Copy invite link</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7-Seat Member List -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Members in room</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Real-time presence · Capped at 7 members
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="seats-remaining-text" class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">
+                3 seats open
+              </span>
+            </div>
+          </header>
+
+          <!-- 7-Slot Roster Grid -->
+          <div id="member-roster" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- WebRTC Voice & Video Chat Overlay -->
+    <aside id="webrtc-overlay" aria-label="WebRTC Voice and Video Chat" class="fixed bottom-gutter-md left-gutter-md right-gutter-md sm:left-auto sm:right-gutter-lg sm:bottom-gutter-lg sm:w-[392px] z-40 bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col overflow-hidden">
+      <!-- Overlay Header -->
+      <header class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-tertiary shrink-0" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Voice &amp; video</span>
+          <span id="webrtc-peer-count" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            4 peers
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="minimize-webrtc-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Minimize voice and video overlay" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span id="minimize-webrtc-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <button id="close-webrtc-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close voice and video overlay" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Body -->
+      <div id="webrtc-overlay-body" class="p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Peer Mesh Grid -->
+        <div id="webrtc-peer-grid" class="grid grid-cols-2 gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Call Controls Bar -->
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <button id="webrtc-mic-btn" type="button" aria-pressed="false" aria-label="Mute microphone" class="inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span id="webrtc-mic-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+            </button>
+            <button id="webrtc-cam-btn" type="button" aria-pressed="true" aria-label="Turn off camera" class="inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-variant text-on-surface-variant border border-primary transition-colors duration-state-change ease-state-change">
+              <span id="webrtc-cam-icon" class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">videocam</span>
+            </button>
+            <button id="webrtc-screen-btn" type="button" aria-pressed="false" aria-label="Share screen" class="inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span id="webrtc-screen-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">present_to_all</span>
+            </button>
+          </div>
+
+          <button id="webrtc-call-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-error text-on-error font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span id="webrtc-call-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">call_end</span>
+            <span id="webrtc-call-label" data-design-text-token="label-sm">Leave call</span>
+          </button>
+        </div>
+
+        <!-- Mesh Signaling Status -->
+        <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">P2P Mesh · WS Signaling</span>
+          <span id="webrtc-ice-status" class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">ICE Connected</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Create Room Modal -->
+    <div id="create-room-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md w-full max-w-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create a new room</h2>
+          <button id="close-create-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close create room dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="create-room-form" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Room name</span>
+            <input id="new-room-name-input" type="text" required placeholder="Sunday Movie Club" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Your display name (Host)</span>
+            <input id="new-room-host-input" type="text" required placeholder="Alex Rivera" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <button id="cancel-create-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button type="submit" class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">
+              <span data-design-text-token="label-lg">Launch room</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="bd9f990c45694d8c===../../images/avatar_maya.jpg|||9f9c2ec2a13ca6cb===../../images/avatar_leo.jpg|||4dcabe6513b8086f===../../images/avatar_priya.jpg|||5334c9b50f6e1cc8===../../images/avatar_sam.jpg|||9f9c2ec2a13ca6cb===../../images/avatar_leo.jpg|||bd9f990c45694d8c===../../images/avatar_maya.jpg|||5334c9b50f6e1cc8===../../images/avatar_sam.jpg|||4dcabe6513b8086f===../../images/avatar_priya.jpg|||bd9f990c45694d8c===../../images/avatar_maya.jpg|||4dcabe6513b8086f===../../images/avatar_priya.jpg|||bd9f990c45694d8c===../../images/avatar_maya.jpg|||9f9c2ec2a13ca6cb===../../images/avatar_leo.jpg|||4dcabe6513b8086f===../../images/avatar_priya.jpg|||5334c9b50f6e1cc8===../../images/avatar_sam.jpg|||bd9f990c45694d8c===../../images/avatar_maya.jpg">
+    (function () {
+      const MAX_MEMBERS = 7;
+
+      const rooms = [
+        {
+          id: "room-1",
+          name: "Weekend Screening",
+          inviteCode: "POP-918",
+          hostId: "u1",
+          members: [
+            { id: "u1", name: "Maya Chen", role: "host", joinedAgo: "12m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrCLyCxypccnhe6yP8X_3R31fdIS3kqzPSgbYLXcxkJ47c8iS6NmBENvETUsvycpOnIOP3V-s3eGbkGCJVvRKPN_iJJEWh_josQSowEr_2h3MehHqMInet5luE1TR9CugN8RMmxPMDoVuvuuXAeD5lTtMvm8LMrBBPfnYBrztIswvdpt6icS-yYW7e_J8C8-WZJ8FuNUMGuBRakxZXT48_TBHpZfeJl_Ku7KDxK9iM1GTFwLne8" },
+            { id: "u2", name: "Leo Morales", role: "guest", joinedAgo: "8m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrDaGiWwdULOKIYkQ_e5i8hsbagMQ3wNZyAA_luD5NHRum6GfTGUP-jSjPWsUHrToEHOQHDIgGGeP52d2LmMcsHD-J_eLUOSkikpmTTFW0-3Bwp0x-nvjaGLsdOTT8y2z8zr_-o5T3IRhiZrRL5sjjbeR-TPtLB_FFK4K60512JrWEUF9E-kBv8CO_AIR0y_g0rgrvoHEkN9wQQrEFP-GBq1BH3ZwMHd9inpQi_QD5Am2v8kzw" },
+            { id: "u3", name: "Priya Nair", role: "guest", joinedAgo: "5m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrA3U9xLPUR7SrNKBumqNHzjsYLzTY5FIHVsMIUGg8TPEdQOguWsKAl05dZuxDCDlxJqqo0gK25VNRp00aY1IN8_bSrnh5Sz_FpEfrXWq5MbHKe-41pnMjHuMfJJvDv5EWEJEe3WCydiJvEV8tjpTA3qpF-dbFH_Pew3pS4c-kpMWyAzmW9KH_Bx-Ij45HfYslnZpLDt2Yn1u1VQeXuBd0ke1EDKyikqCB8mOEcobQT1tXPnr68" },
+            { id: "u4", name: "Sam Okafor", role: "guest", joinedAgo: "2m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrAV0avkpLCQP3LnbJg6x_J4dbkFjGghyHHoXpPer44_Lnd0Av2uoQYO3LZFN04KlQklONLmgD0G8LQTsSqA-nZLYIECqCtyUuPWdYanHXME2a7Q-pgs7J4GB_gGIJKaVWUBLOHrqqdi6224IQnJVD8v1_5BWoultDictuuAgrXHGl1_IpmkM-viAbBzPe14OVcvDq8KIopt-5z6EC_Hrlt8PLBu1Wdt9pJSDxcWGagQ-bIdyg" }
+          ]
+        },
+        {
+          id: "room-2",
+          name: "Anime Friday",
+          inviteCode: "ANI-402",
+          hostId: "u2",
+          members: [
+            { id: "u2", name: "Leo Morales", role: "host", joinedAgo: "18m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrDaGiWwdULOKIYkQ_e5i8hsbagMQ3wNZyAA_luD5NHRum6GfTGUP-jSjPWsUHrToEHOQHDIgGGeP52d2LmMcsHD-J_eLUOSkikpmTTFW0-3Bwp0x-nvjaGLsdOTT8y2z8zr_-o5T3IRhiZrRL5sjjbeR-TPtLB_FFK4K60512JrWEUF9E-kBv8CO_AIR0y_g0rgrvoHEkN9wQQrEFP-GBq1BH3ZwMHd9inpQi_QD5Am2v8kzw" },
+            { id: "u1", name: "Maya Chen", role: "guest", joinedAgo: "14m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrCLyCxypccnhe6yP8X_3R31fdIS3kqzPSgbYLXcxkJ47c8iS6NmBENvETUsvycpOnIOP3V-s3eGbkGCJVvRKPN_iJJEWh_josQSowEr_2h3MehHqMInet5luE1TR9CugN8RMmxPMDoVuvuuXAeD5lTtMvm8LMrBBPfnYBrztIswvdpt6icS-yYW7e_J8C8-WZJ8FuNUMGuBRakxZXT48_TBHpZfeJl_Ku7KDxK9iM1GTFwLne8" },
+            { id: "u4", name: "Sam Okafor", role: "guest", joinedAgo: "9m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrAV0avkpLCQP3LnbJg6x_J4dbkFjGghyHHoXpPer44_Lnd0Av2uoQYO3LZFN04KlQklONLmgD0G8LQTsSqA-nZLYIECqCtyUuPWdYanHXME2a7Q-pgs7J4GB_gGIJKaVWUBLOHrqqdi6224IQnJVD8v1_5BWoultDictuuAgrXHGl1_IpmkM-viAbBzPe14OVcvDq8KIopt-5z6EC_Hrlt8PLBu1Wdt9pJSDxcWGagQ-bIdyg" },
+            { id: "u3", name: "Priya Nair", role: "guest", joinedAgo: "4m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrA3U9xLPUR7SrNKBumqNHzjsYLzTY5FIHVsMIUGg8TPEdQOguWsKAl05dZuxDCDlxJqqo0gK25VNRp00aY1IN8_bSrnh5Sz_FpEfrXWq5MbHKe-41pnMjHuMfJJvDv5EWEJEe3WCydiJvEV8tjpTA3qpF-dbFH_Pew3pS4c-kpMWyAzmW9KH_Bx-Ij45HfYslnZpLDt2Yn1u1VQeXuBd0ke1EDKyikqCB8mOEcobQT1tXPnr68" },
+            { id: "u5", name: "Chloe Park", role: "guest", joinedAgo: "1m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrCLyCxypccnhe6yP8X_3R31fdIS3kqzPSgbYLXcxkJ47c8iS6NmBENvETUsvycpOnIOP3V-s3eGbkGCJVvRKPN_iJJEWh_josQSowEr_2h3MehHqMInet5luE1TR9CugN8RMmxPMDoVuvuuXAeD5lTtMvm8LMrBBPfnYBrztIswvdpt6icS-yYW7e_J8C8-WZJ8FuNUMGuBRakxZXT48_TBHpZfeJl_Ku7KDxK9iM1GTFwLne8" }
+          ]
+        },
+        {
+          id: "room-3",
+          name: "Indie Shorts",
+          inviteCode: "FRM-305",
+          hostId: "u3",
+          members: [
+            { id: "u3", name: "Priya Nair", role: "host", joinedAgo: "6m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrA3U9xLPUR7SrNKBumqNHzjsYLzTY5FIHVsMIUGg8TPEdQOguWsKAl05dZuxDCDlxJqqo0gK25VNRp00aY1IN8_bSrnh5Sz_FpEfrXWq5MbHKe-41pnMjHuMfJJvDv5EWEJEe3WCydiJvEV8tjpTA3qpF-dbFH_Pew3pS4c-kpMWyAzmW9KH_Bx-Ij45HfYslnZpLDt2Yn1u1VQeXuBd0ke1EDKyikqCB8mOEcobQT1tXPnr68" },
+            { id: "u1", name: "Maya Chen", role: "guest", joinedAgo: "3m ago", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrCLyCxypccnhe6yP8X_3R31fdIS3kqzPSgbYLXcxkJ47c8iS6NmBENvETUsvycpOnIOP3V-s3eGbkGCJVvRKPN_iJJEWh_josQSowEr_2h3MehHqMInet5luE1TR9CugN8RMmxPMDoVuvuuXAeD5lTtMvm8LMrBBPfnYBrztIswvdpt6icS-yYW7e_J8C8-WZJ8FuNUMGuBRakxZXT48_TBHpZfeJl_Ku7KDxK9iM1GTFwLne8" }
+          ]
+        }
+      ];
+
+      let activeRoomId = "room-1";
+      let guestCounter = 1;
+
+      const roomListEl = document.getElementById("room-list");
+      const roomsCountLabel = document.getElementById("rooms-count-label");
+      const activeRoomNameEl = document.getElementById("active-room-name");
+      const activeRoomSeatsBadge = document.getElementById("active-room-seats-badge");
+      const activeRoomMetaEl = document.getElementById("active-room-meta");
+      const activeInviteCodeEl = document.getElementById("active-invite-code");
+      const activeInviteLinkEl = document.getElementById("active-invite-link");
+      const seatsRemainingTextEl = document.getElementById("seats-remaining-text");
+      const memberRosterEl = document.getElementById("member-roster");
+      const simulateJoinBtn = document.getElementById("simulate-join-btn");
+      const copyLinkBtn = document.getElementById("copy-link-btn");
+      const copyLinkLabel = document.getElementById("copy-link-label");
+      const copyCodeBtn = document.getElementById("copy-code-btn");
+      const quickJoinForm = document.getElementById("quick-join-form");
+      const quickJoinInput = document.getElementById("quick-join-input");
+      const quickJoinFeedback = document.getElementById("quick-join-feedback");
+
+      const createModal = document.getElementById("create-room-modal");
+      const openCreateModalBtn = document.getElementById("open-create-modal-btn");
+      const openJoinModalBtn = document.getElementById("open-join-modal-btn");
+      const closeCreateModalBtn = document.getElementById("close-create-modal-btn");
+      const cancelCreateModalBtn = document.getElementById("cancel-create-modal-btn");
+      const createRoomForm = document.getElementById("create-room-form");
+      const newRoomNameInput = document.getElementById("new-room-name-input");
+      const newRoomHostInput = document.getElementById("new-room-host-input");
+
+      const webrtcOverlay = document.getElementById("webrtc-overlay");
+      const webrtcOverlayBody = document.getElementById("webrtc-overlay-body");
+      const webrtcPeerGrid = document.getElementById("webrtc-peer-grid");
+      const webrtcPeerCount = document.getElementById("webrtc-peer-count");
+      const toggleWebrtcBtn = document.getElementById("toggle-webrtc-btn");
+      const minimizeWebrtcBtn = document.getElementById("minimize-webrtc-btn");
+      const minimizeWebrtcIcon = document.getElementById("minimize-webrtc-icon");
+      const closeWebrtcBtn = document.getElementById("close-webrtc-btn");
+      const webrtcMicBtn = document.getElementById("webrtc-mic-btn");
+      const webrtcMicIcon = document.getElementById("webrtc-mic-icon");
+      const webrtcCamBtn = document.getElementById("webrtc-cam-btn");
+      const webrtcCamIcon = document.getElementById("webrtc-cam-icon");
+      const webrtcScreenBtn = document.getElementById("webrtc-screen-btn");
+      const webrtcScreenIcon = document.getElementById("webrtc-screen-icon");
+      const webrtcCallBtn = document.getElementById("webrtc-call-btn");
+      const webrtcCallIcon = document.getElementById("webrtc-call-icon");
+      const webrtcCallLabel = document.getElementById("webrtc-call-label");
+      const webrtcIceStatus = document.getElementById("webrtc-ice-status");
+
+      let webrtcMinimized = false;
+      let localMicMuted = false;
+      let localCamOn = true;
+      let localScreenSharing = false;
+      let inCall = true;
+
+      function getActiveRoom() {
+        return rooms.find(function (r) { return r.id === activeRoomId; }) || rooms[0];
+      }
+
+      function renderRoomList() {
+        roomsCountLabel.textContent = rooms.length + " open";
+        roomListEl.innerHTML = "";
+        rooms.forEach(function (room) {
+          const isActive = room.id === activeRoomId;
+          const host = room.members.find(function (m) { return m.role === "host"; });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("data-component-id", "card-interactive");
+          btn.setAttribute("data-component-type", "card");
+          btn.setAttribute("data-component-variant", "interactive");
+          btn.className = isActive
+            ? "w-full text-left bg-surface-variant border border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change"
+            : "w-full text-left bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change";
+
+          btn.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm w-full">' +
+              '<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + room.name + '</span>' +
+              '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + room.members.length + '/' + MAX_MEMBERS + '</span>' +
+            '</div>' +
+            '<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hosted by ' + (host ? host.name : "Host") + ' · ' + room.inviteCode + '</p>';
+
+          btn.addEventListener("click", function () {
+            activeRoomId = room.id;
+            renderAll();
+          });
+          roomListEl.appendChild(btn);
+        });
+      }
+
+      function renderActiveRoom() {
+        const room = getActiveRoom();
+        const host = room.members.find(function (m) { return m.role === "host"; });
+        const openSeats = MAX_MEMBERS - room.members.length;
+
+        activeRoomNameEl.textContent = room.name;
+        activeRoomSeatsBadge.innerHTML = '<span data-design-text-token="mono-sm">' + room.members.length + ' / ' + MAX_MEMBERS + '</span>';
+        activeRoomMetaEl.textContent = "Hosted by " + (host ? host.name : "Host") + " · Max " + MAX_MEMBERS + " members per room";
+        activeInviteCodeEl.textContent = room.inviteCode;
+        activeInviteLinkEl.textContent = "https://popcornsync.app/room/" + room.inviteCode;
+
+        if (openSeats === 0) {
+          seatsRemainingTextEl.textContent = "Room full (7 / 7)";
+          seatsRemainingTextEl.className = "font-label text-label-sm text-error tabular-nums";
+          simulateJoinBtn.disabled = true;
+          simulateJoinBtn.classList.add("opacity-50", "cursor-not-allowed");
+        } else {
+          seatsRemainingTextEl.textContent = openSeats + (openSeats === 1 ? " seat open" : " seats open");
+          seatsRemainingTextEl.className = "font-label text-label-sm text-tertiary tabular-nums";
+          simulateJoinBtn.disabled = false;
+          simulateJoinBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+
+        memberRosterEl.innerHTML = "";
+        room.members.forEach(function (member) {
+          const isHost = member.role === "host";
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant";
+
+          const roleBadge = isHost
+            ? '<span data-component-id="badge-host" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-variant text-on-surface-variant border border-outline-variant font-label text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">crown</span><span data-design-text-token="label-sm">Host</span></span>'
+            : '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-sm"><span data-design-text-token="label-sm">Guest</span></span>';
+
+          row.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<div class="relative shrink-0">' +
+                '<img src="' + member.avatar + '" alt="' + member.name + '" class="w-10 h-10 rounded-full object-cover border border-outline-variant">' +
+                '<span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Online" class="absolute -bottom-0.5 -right-0.5 inline-block w-3 h-3 rounded-full bg-tertiary border border-surface-container-lowest"></span>' +
+              '</div>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">' + member.name + '</span>' +
+                '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Joined ' + member.joinedAgo + '</span>' +
+              '</div>' +
+            '</div>' +
+            roleBadge;
+
+          memberRosterEl.appendChild(row);
+        });
+
+        for (let i = 0; i < openSeats; i++) {
+          const seatNum = room.members.length + i + 1;
+          const emptyRow = document.createElement("div");
+          emptyRow.className = "flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface border border-dashed border-outline-variant";
+          emptyRow.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+              '<div class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface-variant">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>' +
+              '</div>' +
+              '<div class="flex flex-col">' +
+                '<span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Open seat ' + seatNum + ' of ' + MAX_MEMBERS + '</span>' +
+                '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Waiting for friend with ' + room.inviteCode + '</span>' +
+              '</div>' +
+            '</div>';
+          memberRosterEl.appendChild(emptyRow);
+        }
+      }
+
+      function renderWebRTCPeers() {
+        const room = getActiveRoom();
+        const activePeers = inCall ? room.members : room.members.slice(1);
+        webrtcPeerCount.textContent = activePeers.length + (activePeers.length === 1 ? " peer" : " peers");
+        webrtcPeerGrid.innerHTML = "";
+
+        if (!inCall) {
+          webrtcPeerGrid.innerHTML =
+            '<div class="col-span-2 p-gutter-md rounded-md bg-surface-container-low border border-dashed border-outline-variant text-center flex flex-col items-center gap-gutter-xs">' +
+              '<span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">headset_off</span>' +
+              '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">You left the voice &amp; video mesh</span>' +
+            '</div>';
+          return;
+        }
+
+        room.members.forEach(function (member, idx) {
+          const isSelf = idx === 0;
+          const isSpeaking = idx === 0 && !localMicMuted;
+          const isMuted = isSelf ? localMicMuted : (idx === 2);
+          const hasVideo = isSelf ? localCamOn : (idx === 1);
+
+          const tile = document.createElement("div");
+          tile.className = isSpeaking
+            ? "p-gutter-sm rounded-md bg-surface-container-low border border-primary flex flex-col gap-gutter-xs"
+            : "p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs";
+
+          const mediaArea = hasVideo
+            ? '<div class="relative w-full aspect-video rounded-sm overflow-hidden bg-surface-container border border-outline-variant">' +
+                '<img src="' + member.avatar + '" alt="' + member.name + '" class="w-full h-full object-cover">' +
+                (isSelf && localScreenSharing
+                  ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded-sm bg-secondary text-on-secondary font-label text-label-sm">Screen</span>'
+                  : '') +
+              '</div>'
+            : '<div class="w-full aspect-video rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center">' +
+                '<img src="' + member.avatar + '" alt="' + member.name + '" class="w-10 h-10 rounded-full object-cover border border-outline-variant">' +
+              '</div>';
+
+          const micIcon = isMuted
+            ? '<span class="material-symbols-outlined text-[15px] text-error" aria-hidden="true">mic_off</span>'
+            : '<span class="material-symbols-outlined text-[15px] text-tertiary" aria-hidden="true">mic</span>';
+
+          tile.innerHTML =
+            mediaArea +
+            '<div class="flex items-center justify-between gap-gutter-xs">' +
+              '<span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">' +
+                (isSelf ? member.name.split(" ")[0] + " (You)" : member.name.split(" ")[0]) +
+              '</span>' +
+              micIcon +
+            '</div>';
+
+          webrtcPeerGrid.appendChild(tile);
+        });
+      }
+
+      function renderAll() {
+        renderRoomList();
+        renderActiveRoom();
+        renderWebRTCPeers();
+      }
+
+      simulateJoinBtn.addEventListener("click", function () {
+        const room = getActiveRoom();
+        if (room.members.length >= MAX_MEMBERS) return;
+        const sampleNames = ["Jordan Lee", "Nadia Vance", "Devon Brooks"];
+        const sampleAvatars = ["https://lh3.googleusercontent.com/aida/ALJJyrDaGiWwdULOKIYkQ_e5i8hsbagMQ3wNZyAA_luD5NHRum6GfTGUP-jSjPWsUHrToEHOQHDIgGGeP52d2LmMcsHD-J_eLUOSkikpmTTFW0-3Bwp0x-nvjaGLsdOTT8y2z8zr_-o5T3IRhiZrRL5sjjbeR-TPtLB_FFK4K60512JrWEUF9E-kBv8CO_AIR0y_g0rgrvoHEkN9wQQrEFP-GBq1BH3ZwMHd9inpQi_QD5Am2v8kzw", "https://lh3.googleusercontent.com/aida/ALJJyrA3U9xLPUR7SrNKBumqNHzjsYLzTY5FIHVsMIUGg8TPEdQOguWsKAl05dZuxDCDlxJqqo0gK25VNRp00aY1IN8_bSrnh5Sz_FpEfrXWq5MbHKe-41pnMjHuMfJJvDv5EWEJEe3WCydiJvEV8tjpTA3qpF-dbFH_Pew3pS4c-kpMWyAzmW9KH_Bx-Ij45HfYslnZpLDt2Yn1u1VQeXuBd0ke1EDKyikqCB8mOEcobQT1tXPnr68", "https://lh3.googleusercontent.com/aida/ALJJyrAV0avkpLCQP3LnbJg6x_J4dbkFjGghyHHoXpPer44_Lnd0Av2uoQYO3LZFN04KlQklONLmgD0G8LQTsSqA-nZLYIECqCtyUuPWdYanHXME2a7Q-pgs7J4GB_gGIJKaVWUBLOHrqqdi6224IQnJVD8v1_5BWoultDictuuAgrXHGl1_IpmkM-viAbBzPe14OVcvDq8KIopt-5z6EC_Hrlt8PLBu1Wdt9pJSDxcWGagQ-bIdyg"];
+        const idx = (guestCounter - 1) % sampleNames.length;
+        room.members.push({
+          id: "g-" + Date.now(),
+          name: sampleNames[idx],
+          role: "guest",
+          joinedAgo: "just now",
+          avatar: sampleAvatars[idx]
+        });
+        guestCounter += 1;
+        renderAll();
+      });
+
+      function showCopiedState(el, originalText) {
+        el.textContent = "Copied!";
+        setTimeout(function () {
+          el.textContent = originalText;
+        }, 1500);
+      }
+
+      copyLinkBtn.addEventListener("click", function () {
+        const text = activeInviteLinkEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        showCopiedState(copyLinkLabel, "Copy invite link");
+      });
+
+      copyCodeBtn.addEventListener("click", function () {
+        const code = activeInviteCodeEl.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(function () {});
+        }
+        quickJoinFeedback.textContent = "Copied code " + code + " to clipboard.";
+      });
+
+      quickJoinForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const code = quickJoinInput.value.trim().toUpperCase();
+        const found = rooms.find(function (r) { return r.inviteCode.toUpperCase() === code; });
+        if (!found) {
+          quickJoinFeedback.textContent = "No room found for code \"" + (code || "empty") + "\".";
+          quickJoinFeedback.className = "font-body text-body-sm text-error";
+          return;
+        }
+        activeRoomId = found.id;
+        quickJoinInput.value = "";
+        quickJoinFeedback.textContent = "Joined " + found.name + " (" + found.inviteCode + ").";
+        quickJoinFeedback.className = "font-body text-body-sm text-tertiary";
+        renderAll();
+      });
+
+      openJoinModalBtn.addEventListener("click", function () {
+        quickJoinInput.focus();
+      });
+
+      openCreateModalBtn.addEventListener("click", function () {
+        createModal.hidden = false;
+        newRoomNameInput.focus();
+      });
+
+      function closeCreateModal() {
+        createModal.hidden = true;
+      }
+
+      closeCreateModalBtn.addEventListener("click", closeCreateModal);
+      cancelCreateModalBtn.addEventListener("click", closeCreateModal);
+
+      createRoomForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const roomName = newRoomNameInput.value.trim() || "Movie Night";
+        const hostName = newRoomHostInput.value.trim() || "Alex Rivera";
+        const randomCode = "POP-" + Math.floor(100 + Math.random() * 899);
+        const newRoom = {
+          id: "room-" + Date.now(),
+          name: roomName,
+          inviteCode: randomCode,
+          hostId: "host-" + Date.now(),
+          members: [
+            { id: "host-new", name: hostName, role: "host", joinedAgo: "just now", avatar: "https://lh3.googleusercontent.com/aida/ALJJyrCLyCxypccnhe6yP8X_3R31fdIS3kqzPSgbYLXcxkJ47c8iS6NmBENvETUsvycpOnIOP3V-s3eGbkGCJVvRKPN_iJJEWh_josQSowEr_2h3MehHqMInet5luE1TR9CugN8RMmxPMDoVuvuuXAeD5lTtMvm8LMrBBPfnYBrztIswvdpt6icS-yYW7e_J8C8-WZJ8FuNUMGuBRakxZXT48_TBHpZfeJl_Ku7KDxK9iM1GTFwLne8" }
+          ]
+        };
+        rooms.unshift(newRoom);
+        activeRoomId = newRoom.id;
+        newRoomNameInput.value = "";
+        newRoomHostInput.value = "";
+        closeCreateModal();
+        renderAll();
+      });
+
+      toggleWebrtcBtn.addEventListener("click", function () {
+        webrtcOverlay.hidden = !webrtcOverlay.hidden;
+      });
+
+      closeWebrtcBtn.addEventListener("click", function () {
+        webrtcOverlay.hidden = true;
+      });
+
+      minimizeWebrtcBtn.addEventListener("click", function () {
+        webrtcMinimized = !webrtcMinimized;
+        webrtcOverlayBody.hidden = webrtcMinimized;
+        minimizeWebrtcIcon.textContent = webrtcMinimized ? "expand_less" : "expand_more";
+      });
+
+      webrtcMicBtn.addEventListener("click", function () {
+        localMicMuted = !localMicMuted;
+        webrtcMicBtn.setAttribute("aria-pressed", String(localMicMuted));
+        webrtcMicIcon.textContent = localMicMuted ? "mic_off" : "mic";
+        webrtcMicBtn.className = localMicMuted
+          ? "inline-flex items-center justify-center w-10 h-9 rounded-sm bg-error-container text-on-error-container border border-error transition-colors duration-state-change ease-state-change"
+          : "inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change";
+        renderWebRTCPeers();
+      });
+
+      webrtcCamBtn.addEventListener("click", function () {
+        localCamOn = !localCamOn;
+        webrtcCamBtn.setAttribute("aria-pressed", String(localCamOn));
+        webrtcCamIcon.textContent = localCamOn ? "videocam" : "videocam_off";
+        webrtcCamIcon.className = localCamOn ? "material-symbols-outlined text-[18px] text-primary" : "material-symbols-outlined text-[18px]";
+        webrtcCamBtn.className = localCamOn
+          ? "inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-variant text-on-surface-variant border border-primary transition-colors duration-state-change ease-state-change"
+          : "inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change";
+        renderWebRTCPeers();
+      });
+
+      webrtcScreenBtn.addEventListener("click", function () {
+        localScreenSharing = !localScreenSharing;
+        webrtcScreenBtn.setAttribute("aria-pressed", String(localScreenSharing));
+        webrtcScreenBtn.className = localScreenSharing
+          ? "inline-flex items-center justify-center w-10 h-9 rounded-sm bg-secondary-container text-on-secondary-container border border-secondary transition-colors duration-state-change ease-state-change"
+          : "inline-flex items-center justify-center w-10 h-9 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change";
+        renderWebRTCPeers();
+      });
+
+      webrtcCallBtn.addEventListener("click", function () {
+        inCall = !inCall;
+        if (inCall) {
+          webrtcCallBtn.className = "inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-error text-on-error font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change";
+          webrtcCallIcon.textContent = "call_end";
+          webrtcCallLabel.textContent = "Leave call";
+          webrtcIceStatus.textContent = "ICE Connected";
+          webrtcIceStatus.className = "font-mono text-mono-sm text-tertiary";
+        } else {
+          webrtcCallBtn.className = "inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change";
+          webrtcCallIcon.textContent = "call";
+          webrtcCallLabel.textContent = "Rejoin call";
+          webrtcIceStatus.textContent = "Disconnected";
+          webrtcIceStatus.className = "font-mono text-mono-sm text-on-surface-variant";
+        }
+        renderWebRTCPeers();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

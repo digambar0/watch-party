@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PopcornSync — Video Queue Management Drawer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c732244395999ef9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#970046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BE185D',
+        'on-primary-container': '#FFD5DD',
+        'secondary': '#006398',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#004B73',
+        'tertiary': '#005824',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#C5FFC8',
+        'on-tertiary-container': '#003915',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F5',
+        'on-background': '#1C1C19',
+        'surface': '#FDF9F5',
+        'surface-dim': '#DDD9D6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3EF',
+        'surface-container': '#F1EDE9',
+        'surface-container-high': '#EBE7E4',
+        'surface-container-highest': '#E5E2DE',
+        'on-surface': '#1C1C19',
+        'surface-variant': '#FEDAE0',
+        'on-surface-variant': '#594046',
+        'outline': '#8D7075',
+        'outline-variant': '#E0BEC4',
+        'inverse-surface': '#31302E',
+        'inverse-on-surface': '#F4F0EC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-code': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <!-- Backdrop with Right-Aligned Slide-Over Drawer -->
+  <div class="min-h-screen w-full bg-on-surface/40 flex justify-end">
+
+    <!-- Slide-Over Video Queue Drawer -->
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md min-h-screen bg-surface-container-lowest border-l border-outline-variant flex flex-col">
+      <!-- Drawer Header -->
+      <header class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">queue_music</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 id="drawer-title" class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">
+                Video queue
+              </h1>
+              <!-- COMPONENT: badge-numeric -->
+              <span id="queue-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">
+                <span data-design-text-token="mono-sm">4 queued</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">
+              Weekend Screening · POP-918
+            </p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button type="button" aria-label="Close video queue drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Paste Video URL Form -->
+      <section class="p-gutter-lg border-b border-outline-variant bg-surface-container-lowest">
+        <form id="add-video-form" class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Paste video URL</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">link</span>
+              <input id="video-url-input" type="url" placeholder="https://youtube.com/watch?v=dQw4w9WgXcQ" required class="w-full pl-9 pr-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <span id="url-hint-text" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Supports YouTube, Vimeo, MP4/WebM, and HLS (.m3u8)
+            </span>
+          </label>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_to_queue</span>
+            <span data-design-text-token="label-lg">Add to queue</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Queue Content -->
+      <div class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Now Playing Section -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide" data-design-text-token="label-sm">
+              Now playing
+            </h2>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Synced</span>
+            </span>
+          </div>
+
+          <div id="now-playing-card" class="p-gutter-md rounded-md bg-surface-variant border border-primary flex flex-col gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Up Next Section -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide" data-design-text-token="label-sm">
+              Up next
+            </h2>
+            <button id="clear-queue-btn" type="button" class="font-label text-label-sm text-on-surface-variant hover:text-error transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Clear list</span>
+            </button>
+          </div>
+
+          <div id="up-next-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Drawer Footer -->
+      <footer class="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Event: video:set → video:loaded</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Any member can queue</span>
+      </footer>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      let nowPlaying = {
+        id: "v0",
+        title: "Studio Ghibli Lo-Fi & Rain Ambience",
+        sourceType: "YouTube",
+        duration: "1:42:10",
+        addedBy: "Maya Chen (Host)",
+        url: "https://youtube.com/watch?v=lofi-rain"
+      };
+
+      let queue = [
+        {
+          id: "v1",
+          title: "Short Film: Paper Lanterns",
+          sourceType: "Vimeo",
+          duration: "04:18",
+          addedBy: "Leo Morales",
+          url: "https://vimeo.com/84920112"
+        },
+        {
+          id: "v2",
+          title: "Friday_Highlights_1080p.mp4",
+          sourceType: "MP4",
+          duration: "02:45",
+          addedBy: "Priya Nair",
+          url: "https://cdn.popcornsync.app/clips/friday.mp4"
+        },
+        {
+          id: "v3",
+          title: "Live Indie Showcase Stream",
+          sourceType: "HLS",
+          duration: "LIVE",
+          addedBy: "Sam Okafor",
+          url: "https://stream.popcornsync.app/indie/master.m3u8"
+        }
+      ];
+
+      const queueCountBadge = document.getElementById("queue-count-badge");
+      const nowPlayingCard = document.getElementById("now-playing-card");
+      const upNextList = document.getElementById("up-next-list");
+      const addVideoForm = document.getElementById("add-video-form");
+      const videoUrlInput = document.getElementById("video-url-input");
+      const urlHintText = document.getElementById("url-hint-text");
+      const clearQueueBtn = document.getElementById("clear-queue-btn");
+
+      function detectSourceType(url) {
+        const lower = url.toLowerCase();
+        if (lower.includes("youtube.com") || lower.includes("youtu.be")) return "YouTube";
+        if (lower.includes("vimeo.com")) return "Vimeo";
+        if (lower.includes(".m3u8")) return "HLS";
+        if (lower.includes(".mp4") || lower.includes(".webm")) return "MP4";
+        return "Iframe";
+      }
+
+      function extractTitle(url, sourceType) {
+        try {
+          const u = new URL(url);
+          const seg = u.pathname.split("/").filter(Boolean).pop() || u.hostname;
+          return sourceType + " · " + seg.slice(0, 28);
+        } catch (e) {
+          return sourceType + " Video";
+        }
+      }
+
+      function renderQueue() {
+        const total = 1 + queue.length;
+        queueCountBadge.innerHTML = '<span data-design-text-token="mono-sm">' + total + ' queued</span>';
+
+        nowPlayingCard.innerHTML =
+          '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary border border-primary font-label text-label-sm" data-design-text-token="label-sm">' + nowPlaying.sourceType + '</span>' +
+            '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + nowPlaying.duration + '</span>' +
+          '</div>' +
+          '<h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + nowPlaying.title + '</h3>' +
+          '<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Added by ' + nowPlaying.addedBy + '</p>';
+
+        upNextList.innerHTML = "";
+
+        if (queue.length === 0) {
+          upNextList.innerHTML =
+            '<div class="p-gutter-lg rounded-md bg-surface-container-low border border-dashed border-outline-variant text-center">' +
+              '<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Queue is empty. Paste a URL above to add the next video.</p>' +
+            '</div>';
+          return;
+        }
+
+        queue.forEach(function (item, index) {
+          const card = document.createElement("div");
+          card.className = "p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm";
+
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col gap-gutter-xs min-w-0">' +
+                '<div class="flex items-center gap-gutter-xs">' +
+                  '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">' + item.sourceType + '</span>' +
+                  '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + item.duration + '</span>' +
+                '</div>' +
+                '<span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">' + item.title + '</span>' +
+                '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Added by ' + item.addedBy + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-outline-variant">' +
+              '<button type="button" data-action="play" data-idx="' + index + '" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">' +
+                '<span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">play_arrow</span>' +
+                '<span data-design-text-token="label-sm">Play now</span>' +
+              '</button>' +
+              '<div class="flex items-center gap-gutter-xs">' +
+                '<button type="button" data-action="up" data-idx="' + index + '" aria-label="Move up" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container disabled:opacity-40" ' + (index === 0 ? 'disabled' : '') + '>' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>' +
+                '</button>' +
+                '<button type="button" data-action="down" data-idx="' + index + '" aria-label="Move down" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container disabled:opacity-40" ' + (index === queue.length - 1 ? 'disabled' : '') + '>' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>' +
+                '</button>' +
+                '<button type="button" data-action="remove" data-idx="' + index + '" aria-label="Remove from queue" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-lowest border border-outline-variant text-error hover:bg-error-container">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+
+          upNextList.appendChild(card);
+        });
+      }
+
+      upNextList.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const idx = Number(btn.getAttribute("data-idx"));
+        if (action === "play") {
+          const chosen = queue.splice(idx, 1)[0];
+          nowPlaying = chosen;
+        } else if (action === "up" && idx > 0) {
+          const tmp = queue[idx - 1];
+          queue[idx - 1] = queue[idx];
+          queue[idx] = tmp;
+        } else if (action === "down" && idx < queue.length - 1) {
+          const tmp = queue[idx + 1];
+          queue[idx + 1] = queue[idx];
+          queue[idx] = tmp;
+        } else if (action === "remove") {
+          queue.splice(idx, 1);
+        }
+        renderQueue();
+      });
+
+      addVideoForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const url = videoUrlInput.value.trim();
+        if (!url) return;
+        const sourceType = detectSourceType(url);
+        queue.push({
+          id: "v-" + Date.now(),
+          title: extractTitle(url, sourceType),
+          sourceType: sourceType,
+          duration: "03:30",
+          addedBy: "Maya Chen (Host)",
+          url: url
+        });
+        videoUrlInput.value = "";
+        urlHintText.textContent = "Loaded " + sourceType + " source for all room members.";
+        urlHintText.className = "font-body text-body-sm text-tertiary";
+        renderQueue();
+      });
+
+      clearQueueBtn.addEventListener("click", function () {
+        queue = [];
+        renderQueue();
+      });
+
+      renderQueue();
+    })();
+  </script>
+
+
+</body></html>

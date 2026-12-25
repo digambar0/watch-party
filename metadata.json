@@ -1,0 +1,6 @@
+{
+  "name": "PopcornSync",
+  "description": "Watch party rooms with live member presence, invite codes, synchronized video queue management, and voice & video chat.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
